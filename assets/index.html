@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Toggle Proxy View</title>
+    <style>
+      .proxy-toggle-settings .frame {
+        border: 1px solid #383838;
+        padding: 20px 20px 10px 20px;
+        margin-top: 20px;
+        position: relative;
+        min-width: 210px;
+      }
+      .proxy-toggle-settings .frame-lable {
+        position: absolute;
+        top: -10px;
+        left: 20px;
+        background-color: #383838;
+      }
+      .proxy-toggle-settings .row {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        margin-bottom: 10px;
+      }
+      .proxy-toggle-settings .label {
+        width: 100px;
+        height: 20px;
+      }
+      .proxy-toggle-settings .row input {
+        width: calc(100% - 60px);
+        background-color: transparent;
+        border: 1px solid #383838;
+        color: #ccc;
+      }
+      .proxy-toggle-settings .btns {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        height: 20px;
+        width: calc(100% - 60px);
+      }
+      .proxy-toggle-settings .btns button {
+        cursor: pointer;
+        background-color: #3e3e3e;
+        color: #ccc;
+        font-size: 12px;
+        border: 1px solid #383838;
+        padding: 2px 5px;
+      }
+      .proxy-toggle-settings .toggle-result {
+        width: 100%;
+        color: #4aff79;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="proxy-toggle-settings">
+		<div class="frame">
+			<div class="frame-lable">Quick setting</div>
+			<div class="row">
+				<span class="label">Proxy&Mirror</span>
+				<div class="btns">
+					<button id="quickset-quickset-enable" title="打开代理，关闭镜像设置">Enable</button>
+					<button id="quickset-quickset-disable" title="关闭代理，打开镜像设置">Disable</button>
+				</div>
+			</div>
+		</div>
+
+      <div class="frame">
+        <div class="frame-lable">Proxy Settings</div>
+        <div class="row">
+          <span class="label">http</span>
+          <input type="text" id="http-proxy" />
+        </div>
+        <div class="row">
+          <span class="label">https</span>
+          <input type="text" id="https-proxy" />
+        </div>
+        <div class="row">
+          <span class="label">vscode</span>
+          <div class="btns">
+            <button id="vscode-proxy-enable">Enable</button>
+            <button id="vscode-proxy-disable">Disable</button>
+            <button id="vscode-proxy-view">View</button>
+          </div>
+        </div>
+        <div class="row">
+          <span class="label">git</span>
+          <div class="btns">
+            <button id="git-proxy-enable">Enable</button>
+            <button id="git-proxy-disable">Disable</button>
+            <button id="git-proxy-view">View</button>
+          </div>
+        </div>
+        <div class="row">
+          <span class="label">npm</span>
+          <div class="btns">
+            <button id="npm-proxy-enable">Enable</button>
+            <button id="npm-proxy-disable">Disable</button>
+            <button id="npm-proxy-view">View</button>
+          </div>
+        </div>
+        <div class="row">
+          <span class="label">yarn</span>
+          <div class="btns">
+            <button id="yarn-proxy-enable">Enable</button>
+            <button id="yarn-proxy-disable">Disable</button>
+            <button id="yarn-proxy-view">View</button>
+          </div>
+        </div>
+        <div class="row">
+          <span class="label">pnpm</span>
+          <div class="btns">
+            <button id="pnpm-proxy-enable">Enable</button>
+            <button id="pnpm-proxy-disable">Disable</button>
+            <button id="pnpm-proxy-view">View</button>
+          </div>
+        </div>
+      </div>
+      <div class="frame">
+        <div class="frame-lable">Mirror Settings</div>
+        <div class="row">
+          <span class="label">url</span>
+          <input type="text" id="mirror-url" />
+        </div>
+        <div class="row">
+          <span class="label">npm</span>
+          <div class="btns">
+            <button id="npm-mirror-enable">Enable</button>
+            <button id="npm-mirror-disable">Disable</button>
+            <button id="npm-mirror-view">View</button>
+          </div>
+        </div>
+        <div class="row">
+          <span class="label">yarn</span>
+          <div class="btns">
+            <button id="yarn-mirror-enable">Enable</button>
+            <button id="yarn-mirror-disable">Disable</button>
+            <button id="yarn-mirror-view">View</button>
+          </div>
+        </div>
+        <div class="row">
+          <span class="label">pnpm</span>
+          <div class="btns">
+            <button id="pnpm-mirror-enable">Enable</button>
+            <button id="pnpm-mirror-disable">Disable</button>
+            <button id="pnpm-mirror-view">View</button>
+          </div>
+        </div>
+      </div>
+      <p class="toggle-result" id="toggle-result"></p>
+    </div>
+    <script src="{{script1}}"></script>
+  </body>
+</html>

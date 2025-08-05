@@ -1,0 +1,63 @@
+{
+	"name": "proxy-toggle-tool",
+	"displayName": "Proxy Toggle Tool",
+	"description": "A Visual Studio Code extension to toggle proxy.",
+	"icon": "logo.png",
+	"version": "1.0.5",
+	"publisher": "roman123",
+	"private": true,
+	"license": "MIT",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/qq306863030/vscode-plugin-toggle-proxy.git"
+	},
+	"engines": {
+		"vscode": "^1.80.1"
+	},
+	"categories": [
+		"Other"
+	],
+	"main": "./out/extension.js",
+	"contributes": {
+		"viewsContainers": {
+			"activitybar": [
+				{
+					"id": "proxy-toggle-tool",
+					"title": "Proxy Toggle Tool",
+					"icon": "logo.svg"
+				}
+			]
+		},
+		"views": {
+			"proxy-toggle-tool": [
+				{
+					"id": "proxy-toggle-view",
+					"name": "Proxy Toggle View",
+					"type": "webview"
+				}
+			]
+		}
+	},
+	"scripts": {
+		"vscode:prepublish": "npm run compile",
+		"compile": "tsc -p ./",
+		"watch": "tsc -watch -p ./",
+		"lint": "eslint \"src/**/*.ts\""
+	},
+	"devDependencies": {
+		"@types/mocha": "^10.0.6",
+		"@types/node": "18.x",
+		"@types/shelljs": "^0.8.15",
+		"@types/vscode": "^1.80.1",
+		"@typescript-eslint/eslint-plugin": "^7.0.2",
+		"@typescript-eslint/parser": "^7.0.2",
+		"@vscode/test-cli": "^0.0.6",
+		"@vscode/test-electron": "^2.3.9",
+		"eslint": "^8.56.0",
+		"typescript": "^5.3.3"
+	},
+	"dependencies": {
+		"iconv-lite": "^0.6.3",
+		"shelljs": "^0.8.5"
+	}
+}
